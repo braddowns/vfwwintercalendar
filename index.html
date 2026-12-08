@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VFW Post 491 Patriots — Batting Cage Booking Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            patriot: {
+              navy: '#0F223D',
+              navyLight: '#1B365D',
+              navyDark: '#091526',
+              crimson: '#C8102E',
+              crimsonDark: '#9E0B23',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .schedule-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .schedule-scroll::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 9999px;
+    }
+    .schedule-scroll::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    .schedule-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .schedule-scroll { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-patriot-crimson selection:text-white">
+
+  <!-- Embedded Published State (populated automatically when exported as standalone read-only HTML) -->
+  <script id="embedded-published-state" type="application/json">null</script>
+
+  <!-- Top Club Header -->
+  <header class="bg-patriot-navy text-white border-b-4 border-patriot-crimson shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-patriot-crimson to-patriot-crimsonDark flex items-center justify-center shadow-inner border border-white/20 shrink-0">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M6.3 5.3c2.4 2.4 2.4 11 0 13.4"></path>
+              <path d="M17.7 5.3c-2.4 2.4-2.4 11 0 13.4"></path>
+              <path d="M8.5 8.5l1.5.5"></path>
+              <path d="M8.5 15.5l1.5-.5"></path>
+              <path d="M15.5 8.5l-1.5.5"></path>
+              <path d="M15.5 15.5l-1.5-.5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-patriot-crimson text-white">
+                VFW Post 491 Patriots
+              </span>
+              <!-- View-Only / Admin Mode Status Badge -->
+              <span id="header-mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-200 border border-white/15">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <span>View-Only Schedule</span>
+              </span>
+              <span id="header-season-span" class="text-xs sm:text-sm font-medium text-slate-300">
+                Switlik Park &amp; HTRBA • Monday – Sunday
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white mt-1">
+              Batting Cage Schedule &amp; Booking Portal
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Venues: <span class="text-rose-300 font-semibold">Switlik Park</span> &amp; <span class="text-sky-300 font-semibold">HTRBA</span> • Daily 30-Min Slots (4:30 PM – 9:00 PM)
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <!-- Admin Unlock / Lock Button -->
+          <button
+            id="btn-admin-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+            <span>Admin Unlock</span>
+          </button>
+
+          <button
+            id="btn-download-ics"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-patriot-crimson hover:bg-patriot-crimsonDark text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>Download .ICS</span>
+          </button>
+
+          <button
+            id="btn-copy-summary"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            <span>Copy Summary</span>
+          </button>
+
+          <button
+            id="btn-print"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            title="Print schedule"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span class="hidden sm:inline">Print</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Command Ribbon (Visible ONLY when unlocked in Admin Edit Mode) -->
+  <div id="admin-toolbar" class="hidden bg-amber-50 border-b-2 border-amber-300 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+          </svg>
+          Admin Edit Mode
+        </span>
+        <span class="text-xs font-semibold text-amber-900">
+          Click any time slot to book, reassign, or release. Publish changes via Share Link or Standalone HTML.
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-copy-share-link"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-patriot-navy hover:bg-patriot-navyLight text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          title="Encode current schedule into a read-only URL and copy to clipboard"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+          </svg>
+          <span>Copy Read-Only Share Link</span>
+        </button>
+
+        <button
+          id="btn-export-html"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          title="Download a self-contained read-only HTML file with this schedule baked in"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Export Standalone Read-Only HTML</span>
+        </button>
+
+        <button
+          id="btn-import-schedule"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          title="Paste a Read-Only Share Link or JSON from your live site to carry over existing bookings"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+          </svg>
+          <span>Import Existing Schedule</span>
+        </button>
+
+        <button
+          id="btn-load-preset"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-semibold transition cursor-pointer"
+        >
+          <span>Load 2027 Sheet Preset</span>
+        </button>
+
+        <button
+          id="btn-clear-all"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer"
+        >
+          <span>Clear All</span>
+        </button>
+
+        <button
+          id="btn-change-pin"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer"
+        >
+          <span>Change PIN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- Published Link Notice Banner (shown when loaded from #schedule=... URL) -->
+    <div id="shared-link-banner" class="hidden rounded-2xl bg-sky-50 border border-sky-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-sky-950">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+        <span class="font-semibold">Viewing Published Read-Only Schedule Link.</span>
+        <span class="text-sky-700">All filtering, week browsing, and .ICS calendar exports are enabled.</span>
+      </div>
+      <span class="font-bold text-sky-800 uppercase tracking-wider text-[11px]">Locked View-Only</span>
+    </div>
+
+    <!-- Venue Rental Date Windows Card (Read-Only Badges for Visitors / Editable Date Pickers in Admin Mode) -->
+    <section aria-label="Venue Rental Date Windows" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm print-shadow-none space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-patriot-navy flex items-center gap-2">
+            <svg class="w-4 h-4 text-patriot-crimson" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            Venue Rental Date Windows
+          </h2>
+          <p id="venue-dates-subtitle" class="text-xs text-slate-500 mt-0.5">
+            Active rental start and end dates for Switlik Park and HTRBA.
+          </p>
+        </div>
+
+        <!-- Sync HTRBA dates button (Admin Edit Mode only) -->
+        <button
+          id="btn-sync-dates"
+          type="button"
+          class="hidden self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer no-print"
+          title="Copy Switlik Park start and end dates to HTRBA"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+          </svg>
+          <span>Match HTRBA Dates to Switlik</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+        <!-- Switlik Park Date Window -->
+        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-patriot-crimson shrink-0"></span>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">Switlik Park</div>
+              <div id="switlik-date-summary" class="text-xs font-semibold text-rose-700 mt-0.5">
+                Jan 4, 2027 – Mar 28, 2027 (12 wks)
+              </div>
+            </div>
+          </div>
+
+          <!-- Read-Only Display (Visible in View-Only Mode) -->
+          <div id="switlik-readonly-dates" class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-white px-3 py-2 rounded-lg border border-rose-200">
+            <span id="switlik-ro-start">Jan 4, 2027</span>
+            <span class="text-slate-400">→</span>
+            <span id="switlik-ro-end">Mar 28, 2027</span>
+          </div>
+
+          <!-- Editable Inputs (Visible ONLY in Admin Mode) -->
+          <div id="switlik-edit-dates" class="hidden flex flex-wrap items-center gap-2 no-print">
+            <div>
+              <label for="switlik-start-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Start Date</label>
+              <input
+                type="date"
+                id="switlik-start-date"
+                class="mt-0.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-crimson"
+              />
+            </div>
+            <div>
+              <label for="switlik-end-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">End Date</label>
+              <input
+                type="date"
+                id="switlik-end-date"
+                class="mt-0.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-crimson"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- HTRBA Date Window -->
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-patriot-navyLight shrink-0"></span>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">HTRBA</div>
+              <div id="htrba-date-summary" class="text-xs font-semibold text-patriot-navyLight mt-0.5">
+                Jan 4, 2027 – Mar 28, 2027 (12 wks)
+              </div>
+            </div>
+          </div>
+
+          <!-- Read-Only Display (Visible in View-Only Mode) -->
+          <div id="htrba-readonly-dates" class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-white px-3 py-2 rounded-lg border border-sky-200">
+            <span id="htrba-ro-start">Jan 4, 2027</span>
+            <span class="text-slate-400">→</span>
+            <span id="htrba-ro-end">Mar 28, 2027</span>
+          </div>
+
+          <!-- Editable Inputs (Visible ONLY in Admin Mode) -->
+          <div id="htrba-edit-dates" class="hidden flex flex-wrap items-center gap-2 no-print">
+            <div>
+              <label for="htrba-start-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Start Date</label>
+              <input
+                type="date"
+                id="htrba-start-date"
+                class="mt-0.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-navyLight"
+              />
+            </div>
+            <div>
+              <label for="htrba-end-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">End Date</label>
+              <input
+                type="date"
+                id="htrba-end-date"
+                class="mt-0.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-navyLight"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Summary Stats Bar -->
+    <section aria-label="Cage Utilization Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm print-shadow-none flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Weekly Capacity</p>
+          <p id="stat-total-slots" class="text-2xl font-extrabold text-patriot-navy mt-1">126 slots</p>
+          <p class="text-xs text-slate-500 mt-0.5">63 per venue (Mon–Sun)</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-slate-100 text-patriot-navy flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm print-shadow-none flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Switlik Park</p>
+          <p id="stat-switlik-booked" class="text-2xl font-extrabold text-patriot-crimson mt-1">0 booked</p>
+          <p id="stat-switlik-open" class="text-xs text-slate-500 mt-0.5">63 slots open</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-patriot-crimson border border-rose-200 flex items-center justify-center font-extrabold text-xs shrink-0">
+          SWP
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm print-shadow-none flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">HTRBA</p>
+          <p id="stat-htrba-booked" class="text-2xl font-extrabold text-patriot-navyLight mt-1">0 booked</p>
+          <p id="stat-htrba-open" class="text-xs text-slate-500 mt-0.5">63 slots open</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-50 text-patriot-navyLight border border-sky-200 flex items-center justify-center font-extrabold text-xs shrink-0">
+          HTR
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-emerald-200 bg-gradient-to-br from-white to-emerald-50/40 shadow-sm print-shadow-none flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Available Slots</p>
+          <p id="stat-total-open" class="text-2xl font-extrabold text-emerald-700 mt-1">126 open</p>
+          <p id="stat-open-hours" class="text-xs text-emerald-600 font-medium mt-0.5">63.0 hrs weekly open</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Schedule Scope Controls -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Venue Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Venue:</span>
+          <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 gap-1" role="tablist" aria-label="Venue Filter">
+            <button
+              type="button"
+              data-venue="ALL"
+              class="venue-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-patriot-navy text-white shadow-sm"
+            >
+              All Venues (Side-by-Side)
+            </button>
+            <button
+              type="button"
+              data-venue="Switlik Park"
+              class="venue-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-patriot-crimson transition cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-patriot-crimson"></span>
+              Switlik Park
+            </button>
+            <button
+              type="button"
+              data-venue="HTRBA"
+              class="venue-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-patriot-navy transition cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-patriot-navyLight"></span>
+              HTRBA
+            </button>
+          </div>
+        </div>
+
+        <!-- Team / Activity Filter & Status Filter -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+            <label for="team-filter-select" class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Team / Activity:</label>
+            <select
+              id="team-filter-select"
+              class="w-full sm:w-52 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-navy cursor-pointer"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70" role="group" aria-label="Slot Status Filter">
+            <button type="button" data-status="ALL" class="status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-patriot-navy shadow-sm transition cursor-pointer">
+              All Slots
+            </button>
+            <button type="button" data-status="OPEN" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 transition cursor-pointer">
+              Open Only
+            </button>
+            <button type="button" data-status="BOOKED" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-patriot-navy transition cursor-pointer">
+              Booked Only
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule Scope Row: Master Weekly Template vs. Calendar Week View -->
+      <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Calendar View:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70">
+            <button
+              type="button"
+              id="scope-btn-template"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-patriot-navy shadow-sm transition cursor-pointer"
+            >
+              Master Weekly Template
+            </button>
+            <button
+              type="button"
+              id="scope-btn-week"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-patriot-navy transition cursor-pointer"
+            >
+              Calendar Week View
+            </button>
+          </div>
+        </div>
+
+        <!-- Calendar Week Stepper (Active when Calendar Week View is selected) -->
+        <div id="week-stepper-controls" class="hidden flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="btn-prev-week"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer"
+            title="Previous Week"
+          >
+            ← Prev
+          </button>
+          <select
+            id="week-select"
+            class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-patriot-navy focus:outline-none focus:ring-2 focus:ring-patriot-navy cursor-pointer"
+          >
+            <!-- Populated dynamically with Monday-Sunday calendar weeks -->
+          </select>
+          <button
+            type="button"
+            id="btn-next-week"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer"
+            title="Next Week"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Team & Activity Filter Pills -->
+      <div class="pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
+        <span class="text-xs font-semibold text-slate-400 shrink-0">Quick Filter:</span>
+        <div id="team-pills-container" class="flex items-center gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN MONDAY-SUNDAY VENUE & TIME SLOT MATRIX -->
+    <section aria-label="Weekly Batting Cage Matrix">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1 mb-2.5 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-3 h-3 rounded-sm bg-patriot-crimson inline-block"></span>
+            Switlik Park
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-3 h-3 rounded-sm bg-patriot-navyLight inline-block"></span>
+            HTRBA
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-3 h-3 rounded-sm bg-emerald-50 border border-dashed border-emerald-500 inline-block"></span>
+            Available Slot
+          </span>
+        </div>
+        <p id="matrix-instruction-text" class="text-slate-500 no-print">
+          Click any time slot to view full session details.
+        </p>
+      </div>
+
+      <div id="calendar-matrix-container" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm print-shadow-none overflow-hidden">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Per-Team & Activity Booked Hours Breakdown -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm print-shadow-none">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-patriot-navy">
+            Booked Hours by Team &amp; Activity
+          </h2>
+          <p class="text-xs text-slate-500">
+            Weekly recurring allocation and full-season hours based on each venue's active rental dates
+          </p>
+        </div>
+        <span id="total-booked-hours-badge" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-patriot-navy">
+          0.0 hrs/wk • 0.0 season hrs
+        </span>
+      </div>
+      <div id="team-hours-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-2.5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-8 py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="font-medium text-slate-600">
+        VFW Post 491 Patriots Baseball • Switlik Park &amp; HTRBA Batting Cage Schedule
+      </p>
+      <p id="footer-mode-note">
+        View-Only Schedule Mode • Only the schedule administrator can modify time slots.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Slot Details / Booking Modal (Adapts cleanly between View-Only Mode & Admin Edit Mode) -->
+  <div
+    id="slot-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal">
+      <div id="modal-header" class="bg-patriot-navy px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <span id="modal-venue-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white mb-1">
+            Switlik Park
+          </span>
+          <h2 id="modal-title" class="text-lg font-extrabold leading-tight">
+            Slot Details
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="btn-close-modal"
+          class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- VIEW-ONLY DETAILS BODY -->
+      <div id="modal-readonly-body" class="p-5 space-y-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Assigned To</span>
+            <span id="ro-modal-team" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border">
+              Available Slot
+            </span>
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Venue</span>
+            <span id="ro-modal-venue" class="text-sm font-bold text-slate-900">Switlik Park</span>
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Day &amp; Time</span>
+            <span id="ro-modal-time" class="text-sm font-bold text-slate-900">Monday • 4:30 PM – 5:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Active Rental Window</span>
+            <span id="ro-modal-window" class="text-xs font-semibold text-slate-600">Jan 4, 2027 – Mar 28, 2027</span>
+          </div>
+        </div>
+
+        <div id="ro-modal-notes-box" class="hidden rounded-xl bg-amber-50/70 border border-amber-200 p-3.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Coach / Session Notes</p>
+          <p id="ro-modal-notes" class="text-xs sm:text-sm text-slate-800"></p>
+        </div>
+
+        <div id="ro-modal-open-notice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900">
+          <p class="font-bold">This cage time slot is currently open.</p>
+          <p class="mt-0.5 text-emerald-700">Contact the VFW Post 491 schedule administrator to request this slot.</p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end">
+          <button
+            type="button"
+            id="btn-ro-done"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-patriot-navy hover:bg-patriot-navyLight transition cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN EDIT / BOOKING FORM BODY -->
+      <form id="booking-form" class="hidden p-5 space-y-4">
+        <input type="hidden" id="modal-day" />
+        <input type="hidden" id="modal-venue" />
+        <input type="hidden" id="modal-time" />
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Day &amp; Start Time</p>
+            <p id="modal-slot-summary" class="text-sm font-bold text-slate-900 mt-0.5">
+              Monday • 4:30 PM
+            </p>
+            <p id="modal-venue-window-note" class="text-[11px] font-medium text-slate-500 mt-0.5">
+              Active: Jan 4, 2027 – Mar 28, 2027
+            </p>
+          </div>
+          <span id="modal-current-status" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">
+            Available
+          </span>
+        </div>
+
+        <div>
+          <label for="modal-team-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Select Team or Activity
+          </label>
+          <select
+            id="modal-team-select"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-patriot-navy cursor-pointer"
+          >
+            <!-- Populated with all 14 teams + Team Work + Coach Lesson -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Session Duration
+          </label>
+          <div id="duration-options" class="grid grid-cols-3 gap-2">
+            <!-- Populated dynamically with 30m / 60m / 90m -->
+          </div>
+          <p id="duration-helper" class="text-[11px] text-slate-500 mt-1.5">
+            Books consecutive 30-minute slots when adjacent times are open.
+          </p>
+        </div>
+
+        <div>
+          <label for="modal-notes-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Coach / Session Notes <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+          </label>
+          <input
+            type="text"
+            id="modal-notes-input"
+            placeholder="e.g., Pitching machine, Coach Mike, infield drills..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-patriot-navy"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button
+            type="button"
+            id="btn-release-slot"
+            class="hidden px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer"
+          >
+            Release Slot
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              id="btn-cancel-modal"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-patriot-navy hover:bg-patriot-navyLight shadow-sm transition cursor-pointer"
+            >
+              Confirm Booking
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin PIN Unlock / Change PIN Modal -->
+  <div
+    id="pin-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pin-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal">
+      <div class="bg-patriot-navy px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <h2 id="pin-modal-title" class="text-base font-extrabold">Admin Schedule Unlock</h2>
+        </div>
+        <button
+          type="button"
+          id="btn-close-pin-modal"
+          class="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer"
+          aria-label="Close PIN modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="pin-form" class="p-5 space-y-4">
+        <p id="pin-modal-desc" class="text-xs text-slate-600 leading-relaxed">
+          Enter the schedule administrator PIN to unlock slot bookings, venue start/end dates, and shareable link generation.
+        </p>
+
+        <div>
+          <label for="pin-input" id="pin-input-label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Administrator PIN
+          </label>
+          <input
+            type="password"
+            id="pin-input"
+            inputmode="numeric"
+            maxlength="12"
+            required
+            placeholder="••••"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-center text-lg font-extrabold tracking-widest text-slate-900 focus:outline-none focus:ring-2 focus:ring-patriot-navy"
+          />
+          <p id="pin-hint-text" class="text-[11px] text-slate-500 mt-1.5 text-center">
+            Default Admin PIN: <span class="font-bold text-slate-700">4910</span>
+          </p>
+          <p id="pin-error-text" class="hidden text-xs font-bold text-rose-600 mt-1.5 text-center">
+            Incorrect PIN. Please try again.
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="btn-cancel-pin"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="btn-submit-pin"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-patriot-navy hover:bg-patriot-navyLight transition cursor-pointer"
+          >
+            Unlock Editing
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Existing Schedule Modal -->
+  <div
+    id="import-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="import-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal">
+      <div class="bg-indigo-800 px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-indigo-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+          </svg>
+          <h2 id="import-modal-title" class="text-base font-extrabold">Import Existing Schedule</h2>
+        </div>
+        <button
+          type="button"
+          id="btn-close-import-modal"
+          class="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer"
+          aria-label="Close import modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="import-form" class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Paste the <strong>Read-Only Share Link</strong> (from your live website's Admin bar) or raw schedule JSON below. All bookings and venue start/end dates will carry over automatically (and any <span class="font-semibold">11u Red</span> slots will migrate to <span class="font-semibold">11u Blue</span>).
+        </p>
+
+        <div>
+          <label for="import-payload-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Share Link URL or Schedule JSON
+          </label>
+          <textarea
+            id="import-payload-input"
+            rows="4"
+            required
+            placeholder="Paste https://...#schedule=... link here"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-700"
+          ></textarea>
+          <p id="import-error-text" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+            Could not read schedule data. Make sure you pasted the full Read-Only Share Link.
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="btn-cancel-import"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-700 hover:bg-indigo-800 transition cursor-pointer"
+          >
+            Import Schedule
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-patriot-navy text-white px-4 py-3 rounded-xl shadow-xl border border-white/15 text-xs sm:text-sm font-semibold"
+    role="status"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Schedule updated</span>
+  </div>
+
+  <script>
+    /**
+     * VFW Post 491 Patriots — Batting Cage Booking Calendar
+     * Features:
+     * - Default View-Only Mode + Admin PIN Unlock (Default PIN: 4910)
+     * - Copy Read-Only Share Link (#schedule=...) & Export Standalone Read-Only HTML
+     * - 14 Teams + "Team Work" & "Coach Lesson"
+     * - Monday–Sunday Grid across Switlik Park & HTRBA with independent Start/End Dates
+     */
+    const STORAGE_KEY = 'vfw491_cage_booking_v3';
+    const PIN_STORAGE_KEY = 'vfw491_admin_pin_v1';
+    const DEFAULT_ADMIN_PIN = '4910';
+
+    const DAYS_OF_WEEK = [
+      { key: 'Monday', short: 'Mon', dayIndex: 1, icsCode: 'MO' },
+      { key: 'Tuesday', short: 'Tue', dayIndex: 2, icsCode: 'TU' },
+      { key: 'Wednesday', short: 'Wed', dayIndex: 3, icsCode: 'WE' },
+      { key: 'Thursday', short: 'Thu', dayIndex: 4, icsCode: 'TH' },
+      { key: 'Friday', short: 'Fri', dayIndex: 5, icsCode: 'FR' },
+      { key: 'Saturday', short: 'Sat', dayIndex: 6, icsCode: 'SA' },
+      { key: 'Sunday', short: 'Sun', dayIndex: 0, icsCode: 'SU' }
+    ];
+
+    const VENUES = ['Switlik Park', 'HTRBA'];
+
+    const TIME_SLOTS = [
+      { time: '4:30 PM', endTime: '5:00 PM', startMin: 16 * 60 + 30 },
+      { time: '5:00 PM', endTime: '5:30 PM', startMin: 17 * 60 },
+      { time: '5:30 PM', endTime: '6:00 PM', startMin: 17 * 60 + 30 },
+      { time: '6:00 PM', endTime: '6:30 PM', startMin: 18 * 60 },
+      { time: '6:30 PM', endTime: '7:00 PM', startMin: 18 * 60 + 30 },
+      { time: '7:00 PM', endTime: '7:30 PM', startMin: 19 * 60 },
+      { time: '7:30 PM', endTime: '8:00 PM', startMin: 19 * 60 + 30 },
+      { time: '8:00 PM', endTime: '8:30 PM', startMin: 20 * 60 },
+      { time: '8:30 PM', endTime: '9:00 PM', startMin: 20 * 60 + 30 }
+    ];
+
+    // All 14 club teams + "Team Work", "Coach Lesson" & "Not Available"
+    const TEAMS = [
+      '13u',
+      '12u Red',
+      '12u White',
+      '12u Blue',
+      '11u Blue',
+      '10u Red',
+      '10u White',
+      '10u Blue',
+      '9u Red',
+      '9u Blue',
+      '8u Red',
+      '8u Blue',
+      '7u Red',
+      '7u Blue',
+      'Team Work',
+      'Coach Lesson',
+      'Not Available'
+    ];
+
+    // Distinct high-contrast badge styling per team/activity/status
+    const TEAM_BADGE_STYLES = {
+      '13u':           'bg-slate-800 text-white border-slate-900',
+      '12u Red':       'bg-rose-600 text-white border-rose-700',
+      '12u White':     'bg-slate-100 text-slate-900 border-slate-400',
+      '12u Blue':      'bg-blue-700 text-white border-blue-800',
+      '11u Blue':      'bg-sky-800 text-white border-sky-950',
+      '10u Red':       'bg-rose-500 text-white border-rose-600',
+      '10u White':     'bg-zinc-100 text-zinc-900 border-zinc-400',
+      '10u Blue':      'bg-sky-600 text-white border-sky-700',
+      '9u Red':        'bg-red-500 text-white border-red-600',
+      '9u Blue':       'bg-indigo-600 text-white border-indigo-700',
+      '8u Red':        'bg-orange-600 text-white border-orange-700',
+      '8u Blue':       'bg-cyan-700 text-white border-cyan-800',
+      '7u Red':        'bg-amber-600 text-white border-amber-700',
+      '7u Blue':       'bg-teal-700 text-white border-teal-800',
+      'Team Work':     'bg-purple-700 text-white border-purple-800',
+      'Coach Lesson':  'bg-emerald-700 text-white border-emerald-800',
+      'Not Available': 'bg-slate-200 text-slate-700 border-slate-400'
+    };
+
+    const BOOKABLE_TEAMS_ONLY = TEAMS.filter(t => t !== 'Not Available');
+
+    function migrateBookings(rawBookings) {
+      const migrated = {};
+      if (!rawBookings || typeof rawBookings !== 'object') return migrated;
+      Object.keys(rawBookings).forEach(key => {
+        const entry = rawBookings[key];
+        if (entry && typeof entry === 'object') {
+          migrated[key] = {
+            ...entry,
+            team: entry.team === '11u Red' ? '11u Blue' : entry.team
+          };
+        }
+      });
+      return migrated;
+    }
+
+    const DEFAULT_VENUE_DATES = {
+      'Switlik Park': { startDate: '2027-01-04', endDate: '2027-03-28' },
+      'HTRBA':        { startDate: '2027-01-04', endDate: '2027-03-28' }
+    };
+
+    // Application State (Always starts in View-Only Mode: isAdmin = false)
+    let state = {
+      bookings: {},
+      venueDates: JSON.parse(JSON.stringify(DEFAULT_VENUE_DATES)),
+      venueFilter: 'ALL',
+      teamFilter: 'ALL',
+      statusFilter: 'ALL',
+      viewScope: 'TEMPLATE', // 'TEMPLATE' | 'WEEK'
+      selectedWeekStart: '',
+      selectedDuration: 1,
+      isAdmin: false,
+      loadedFromShareLink: false,
+      pinModalMode: 'UNLOCK' // 'UNLOCK' | 'CHANGE'
+    };
+
+    function getAdminPin() {
+      try {
+        return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN;
+      } catch (e) {
+        return DEFAULT_ADMIN_PIN;
+      }
+    }
+
+    function setAdminPin(newPin) {
+      try {
+        localStorage.setItem(PIN_STORAGE_KEY, newPin);
+      } catch (e) {
+        console.warn('Could not save PIN:', e);
+      }
+    }
+
+    function makeSlotKey(day, venue, time) {
+      return `${day}|${venue}|${time}`;
+    }
+
+    function parseLocalDate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return null;
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatShortDate(isoStr) {
+      const d = parseLocalDate(isoStr);
+      if (!d) return 'Not set';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function formatCompactDate(dateObj) {
+      return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function getMondayOfWeek(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function countActiveDaysForVenue(venue, targetDayIndex) {
+      const vd = state.venueDates[venue];
+      const start = parseLocalDate(vd.startDate);
+      const end = parseLocalDate(vd.endDate);
+      if (!start || !end || start > end) return 0;
+
+      let count = 0;
+      const cursor = new Date(start);
+      while (cursor <= end) {
+        if (cursor.getDay() === targetDayIndex) count++;
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return count;
+    }
+
+    function countTotalActiveWeeks(venue) {
+      const vd = state.venueDates[venue];
+      const start = parseLocalDate(vd.startDate);
+      const end = parseLocalDate(vd.endDate);
+      if (!start || !end || start > end) return 0;
+      const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, Math.round(diffDays / 7));
+    }
+
+    function isDateInVenueWindow(dateObj, venue) {
+      const vd = state.venueDates[venue];
+      const start = parseLocalDate(vd.startDate);
+      const end = parseLocalDate(vd.endDate);
+      if (!start || !end || start > end) return false;
+      const iso = toIsoDate(dateObj);
+      return iso >= vd.startDate && iso <= vd.endDate;
+    }
+
+    function getAvailableWeeks() {
+      const dates = [];
+      VENUES.forEach(v => {
+        const s = parseLocalDate(state.venueDates[v].startDate);
+        const e = parseLocalDate(state.venueDates[v].endDate);
+        if (s) dates.push(s);
+        if (e) dates.push(e);
+      });
+
+      let minDate = dates.length ? new Date(Math.min(...dates)) : new Date(2027, 0, 4, 12);
+      let maxDate = dates.length ? new Date(Math.max(...dates)) : new Date(2027, 2, 28, 12);
+      if (minDate > maxDate) maxDate = new Date(minDate);
+
+      const firstMonday = getMondayOfWeek(minDate);
+      const lastMonday = getMondayOfWeek(maxDate);
+      const weeks = [];
+      const cursor = new Date(firstMonday);
+      let guard = 0;
+      while (cursor <= lastMonday && guard < 104) {
+        const weekEnd = new Date(cursor);
+        weekEnd.setDate(weekEnd.getDate() + 6);
+        weeks.push({
+          mondayIso: toIsoDate(cursor),
+          label: `Week of ${formatCompactDate(cursor)} – ${formatCompactDate(weekEnd)}, ${weekEnd.getFullYear()}`
+        });
+        cursor.setDate(cursor.getDate() + 7);
+        guard++;
+      }
+      return weeks;
+    }
+
+    /**
+     * Load initial state from:
+     * 1) URL hash `#schedule=...` (Read-only shared link)
+     * 2) Embedded `<script id="embedded-published-state">` (Exported standalone HTML)
+     * 3) Browser `localStorage`
+     */
+    function loadState() {
+      // 1. Check URL Hash (#schedule=...)
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#schedule=')) {
+          const encoded = decodeURIComponent(hash.slice('#schedule='.length));
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && typeof parsed === 'object') {
+            state.bookings = migrateBookings(parsed.bookings);
+            if (parsed.venueDates) {
+              state.venueDates = {
+                'Switlik Park': { ...DEFAULT_VENUE_DATES['Switlik Park'], ...(parsed.venueDates['Switlik Park'] || {}) },
+                'HTRBA': { ...DEFAULT_VENUE_DATES['HTRBA'], ...(parsed.venueDates['HTRBA'] || {}) }
+              };
+            }
+            state.loadedFromShareLink = true;
+            state.isAdmin = false;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not parse shared schedule URL hash:', e);
+      }
+
+      // 2. Check Embedded Published JSON (for standalone exported HTML)
+      try {
+        const embeddedEl = document.getElementById('embedded-published-state');
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
+          const parsed = JSON.parse(embeddedEl.textContent);
+          if (parsed && typeof parsed === 'object') {
+            state.bookings = migrateBookings(parsed.bookings);
+            if (parsed.venueDates) {
+              state.venueDates = {
+                'Switlik Park': { ...DEFAULT_VENUE_DATES['Switlik Park'], ...(parsed.venueDates['Switlik Park'] || {}) },
+                'HTRBA': { ...DEFAULT_VENUE_DATES['HTRBA'], ...(parsed.venueDates['HTRBA'] || {}) }
+              };
+            }
+            state.isAdmin = false;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not parse embedded schedule state:', e);
+      }
+
+      // 3. Fallback to localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.bookings = migrateBookings(parsed.bookings);
+            if (parsed.venueDates) {
+              state.venueDates = {
+                'Switlik Park': { ...DEFAULT_VENUE_DATES['Switlik Park'], ...(parsed.venueDates['Switlik Park'] || {}) },
+                'HTRBA': { ...DEFAULT_VENUE_DATES['HTRBA'], ...(parsed.venueDates['HTRBA'] || {}) }
+              };
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved bookings:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bookings: state.bookings,
+          venueDates: state.venueDates
+        }));
+      } catch (e) {
+        console.warn('Could not save bookings:', e);
+      }
+    }
+
+    function generateShareUrl() {
+      const payload = JSON.stringify({
+        bookings: state.bookings,
+        venueDates: state.venueDates
+      });
+      const base64 = btoa(unescape(encodeURIComponent(payload)));
+      const baseUrl = window.location.href.split('#')[0];
+      return `${baseUrl}#schedule=${encodeURIComponent(base64)}`;
+    }
+
+    function exportStandaloneHtml() {
+      const payload = JSON.stringify({
+        bookings: state.bookings,
+        venueDates: state.venueDates
+      });
+      const docClone = document.documentElement.cloneNode(true);
+      const embeddedScript = docClone.querySelector('#embedded-published-state');
+      if (embeddedScript) {
+        embeddedScript.textContent = payload;
+      }
+      const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'VFW_Post_491_Batting_Cage_Schedule.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported standalone read-only HTML file!');
+    }
+
+    function loadWinter2027Preset() {
+      const preset = [
+        ['Monday', 'Switlik Park', '5:00 PM', '10u Blue', ''],
+        ['Monday', 'Switlik Park', '5:30 PM', '10u Blue', ''],
+        ['Monday', 'Switlik Park', '6:00 PM', '10u Blue', ''],
+        ['Monday', 'Switlik Park', '6:30 PM', '8u Red', ''],
+        ['Monday', 'Switlik Park', '7:00 PM', '8u Red', ''],
+        ['Monday', 'Switlik Park', '7:30 PM', '8u Red', ''],
+        ['Tuesday', 'Switlik Park', '6:00 PM', '7u Blue', ''],
+        ['Tuesday', 'Switlik Park', '6:30 PM', '7u Blue', ''],
+        ['Tuesday', 'Switlik Park', '7:00 PM', '7u Blue', ''],
+        ['Wednesday', 'Switlik Park', '5:30 PM', '9u Red', ''],
+        ['Wednesday', 'Switlik Park', '6:00 PM', '9u Red', ''],
+        ['Wednesday', 'Switlik Park', '6:30 PM', '9u Red', ''],
+        ['Wednesday', 'Switlik Park', '7:00 PM', '12u Red', ''],
+        ['Wednesday', 'Switlik Park', '7:30 PM', '12u Red', ''],
+        ['Wednesday', 'Switlik Park', '8:00 PM', '12u Red', ''],
+        ['Thursday', 'Switlik Park', '5:30 PM', '10u White', ''],
+        ['Thursday', 'Switlik Park', '6:00 PM', '10u White', ''],
+        ['Thursday', 'Switlik Park', '6:30 PM', '10u White', ''],
+        ['Friday', 'Switlik Park', '5:00 PM', '8u Blue', ''],
+        ['Friday', 'Switlik Park', '5:30 PM', '8u Blue', ''],
+        ['Friday', 'Switlik Park', '6:00 PM', '10u Red', 'Shared w/ 10u Blue'],
+        ['Friday', 'Switlik Park', '6:30 PM', '10u Red', 'Shared w/ 10u Blue'],
+        ['Friday', 'Switlik Park', '7:00 PM', '10u Red', 'Shared w/ 10u Blue'],
+        ['Monday', 'HTRBA', '5:30 PM', '8u Blue', ''],
+        ['Monday', 'HTRBA', '6:00 PM', '8u Blue', ''],
+        ['Monday', 'HTRBA', '6:30 PM', '8u Blue', ''],
+        ['Monday', 'HTRBA', '7:00 PM', '9u Blue', ''],
+        ['Monday', 'HTRBA', '7:30 PM', '9u Blue', ''],
+        ['Tuesday', 'HTRBA', '6:00 PM', '7u Red', '7U Pags'],
+        ['Tuesday', 'HTRBA', '6:30 PM', '7u Red', '7U Pags'],
+        ['Tuesday', 'HTRBA', '7:00 PM', '7u Red', '7U Pags'],
+        ['Tuesday', 'HTRBA', '7:30 PM', '11u Blue', '11U'],
+        ['Tuesday', 'HTRBA', '8:00 PM', '11u Blue', '11U'],
+        ['Wednesday', 'HTRBA', '6:00 PM', '12u White', ''],
+        ['Wednesday', 'HTRBA', '6:30 PM', '12u White', ''],
+        ['Wednesday', 'HTRBA', '7:00 PM', '12u White', ''],
+        ['Friday', 'HTRBA', '6:00 PM', '10u Red', ''],
+        ['Friday', 'HTRBA', '6:30 PM', '10u Red', ''],
+        ['Friday', 'HTRBA', '7:00 PM', '10u Red', '']
+      ];
+
+      state.bookings = {};
+      preset.forEach(([day, venue, time, team, notes]) => {
+        state.bookings[makeSlotKey(day, venue, time)] = { team, notes };
+      });
+      state.venueDates = JSON.parse(JSON.stringify(DEFAULT_VENUE_DATES));
+      saveState();
+      renderAll();
+      showToast('Loaded VFW Winter Workouts 2027 preset!');
+    }
+
+    /**
+     * Sync UI between View-Only Mode and Admin Edit Mode
+     */
+    function syncAdminModeUI() {
+      const modeBadge = document.getElementById('header-mode-badge');
+      const adminToggleBtn = document.getElementById('btn-admin-toggle');
+      const adminToolbar = document.getElementById('admin-toolbar');
+      const sharedBanner = document.getElementById('shared-link-banner');
+      const syncDatesBtn = document.getElementById('btn-sync-dates');
+      const instructionText = document.getElementById('matrix-instruction-text');
+      const footerNote = document.getElementById('footer-mode-note');
+
+      const swpRo = document.getElementById('switlik-readonly-dates');
+      const swpEdit = document.getElementById('switlik-edit-dates');
+      const htrRo = document.getElementById('htrba-readonly-dates');
+      const htrEdit = document.getElementById('htrba-edit-dates');
+
+      if (state.loadedFromShareLink && !state.isAdmin) {
+        sharedBanner.classList.remove('hidden');
+      } else {
+        sharedBanner.classList.add('hidden');
+      }
+
+      if (state.isAdmin) {
+        // Admin Edit Mode
+        modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950';
+        modeBadge.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+          </svg>
+          <span>Admin Edit Mode</span>
+        `;
+
+        adminToggleBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white text-patriot-navy hover:bg-slate-100 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer';
+        adminToggleBtn.innerHTML = `
+          <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span>Lock View-Only</span>
+        `;
+
+        adminToolbar.classList.remove('hidden');
+        syncDatesBtn.classList.remove('hidden');
+
+        swpRo.classList.add('hidden');
+        swpEdit.classList.remove('hidden');
+        htrRo.classList.add('hidden');
+        htrEdit.classList.remove('hidden');
+
+        instructionText.textContent = 'Admin Mode: Click any Available slot to book or any booked slot to edit/release.';
+        footerNote.textContent = 'Admin Edit Mode Active • Remember to Copy Read-Only Share Link or Export HTML when done.';
+      } else {
+        // Default View-Only Mode
+        modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-200 border border-white/15';
+        modeBadge.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span>View-Only Schedule</span>
+        `;
+
+        adminToggleBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer';
+        adminToggleBtn.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span>Admin Unlock</span>
+        `;
+
+        adminToolbar.classList.add('hidden');
+        syncDatesBtn.classList.add('hidden');
+
+        swpRo.classList.remove('hidden');
+        swpEdit.classList.add('hidden');
+        htrRo.classList.remove('hidden');
+        htrEdit.classList.add('hidden');
+
+        instructionText.textContent = 'View-Only Mode: Click any slot to view session details, or use filters & .ICS export above.';
+        footerNote.textContent = 'View-Only Schedule Mode • Only the schedule administrator can modify time slots.';
+      }
+    }
+
+    function syncVenueDateControls() {
+      const swp = state.venueDates['Switlik Park'];
+      const htr = state.venueDates['HTRBA'];
+
+      document.getElementById('switlik-start-date').value = swp.startDate;
+      document.getElementById('switlik-end-date').value = swp.endDate;
+      document.getElementById('htrba-start-date').value = htr.startDate;
+      document.getElementById('htrba-end-date').value = htr.endDate;
+
+      document.getElementById('switlik-ro-start').textContent = formatShortDate(swp.startDate);
+      document.getElementById('switlik-ro-end').textContent = formatShortDate(swp.endDate);
+      document.getElementById('htrba-ro-start').textContent = formatShortDate(htr.startDate);
+      document.getElementById('htrba-ro-end').textContent = formatShortDate(htr.endDate);
+
+      const swpWeeks = countTotalActiveWeeks('Switlik Park');
+      const htrWeeks = countTotalActiveWeeks('HTRBA');
+
+      document.getElementById('switlik-date-summary').textContent =
+        `${formatShortDate(swp.startDate)} – ${formatShortDate(swp.endDate)} (${swpWeeks} wk${swpWeeks === 1 ? '' : 's'})`;
+      document.getElementById('htrba-date-summary').textContent =
+        `${formatShortDate(htr.startDate)} – ${formatShortDate(htr.endDate)} (${htrWeeks} wk${htrWeeks === 1 ? '' : 's'})`;
+
+      document.getElementById('header-season-span').textContent =
+        `Switlik (${formatCompactDate(parseLocalDate(swp.startDate))}–${formatCompactDate(parseLocalDate(swp.endDate))}) • HTRBA (${formatCompactDate(parseLocalDate(htr.startDate))}–${formatCompactDate(parseLocalDate(htr.endDate))})`;
+
+      const weeks = getAvailableWeeks();
+      const weekSelect = document.getElementById('week-select');
+      if (weeks.length > 0) {
+        if (!weeks.some(w => w.mondayIso === state.selectedWeekStart)) {
+          state.selectedWeekStart = weeks[0].mondayIso;
+        }
+        weekSelect.innerHTML = weeks.map(w =>
+          `<option value="${w.mondayIso}">${escapeHtml(w.label)}</option>`
+        ).join('');
+        weekSelect.value = state.selectedWeekStart;
+      }
+    }
+
+    function renderTeamControls() {
+      const filterSelect = document.getElementById('team-filter-select');
+      filterSelect.innerHTML = `
+        <option value="ALL">All Teams &amp; Activities</option>
+        <optgroup label="Teams &amp; Activities">
+          ${TEAMS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+        </optgroup>
+      `;
+      filterSelect.value = state.teamFilter;
+
+      const modalSelect = document.getElementById('modal-team-select');
+      modalSelect.innerHTML = TEAMS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+
+      const pillsContainer = document.getElementById('team-pills-container');
+      const items = [{ value: 'ALL', label: 'All' }, ...TEAMS.map(t => ({ value: t, label: t }))];
+      pillsContainer.innerHTML = items.map(item => {
+        const active = state.teamFilter === item.value;
+        const cls = active
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-patriot-navy text-white border border-patriot-navy shadow-xs cursor-pointer'
+          : 'px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer';
+        return `<button type="button" data-pill-team="${escapeHtml(item.value)}" class="${cls}">${escapeHtml(item.label)}</button>`;
+      }).join('');
+
+      pillsContainer.querySelectorAll('[data-pill-team]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.teamFilter = btn.getAttribute('data-pill-team');
+          renderAll();
+        });
+      });
+    }
+
+    function updateSummaryAndBreakdown() {
+      let switlikBooked = 0;
+      let htrbaBooked = 0;
+      let switlikUnavailable = 0;
+      let htrbaUnavailable = 0;
+      const weeklyHoursByTeam = {};
+      const seasonHoursByTeam = {};
+      BOOKABLE_TEAMS_ONLY.forEach(t => {
+        weeklyHoursByTeam[t] = 0;
+        seasonHoursByTeam[t] = 0;
+      });
+
+      DAYS_OF_WEEK.forEach(d => {
+        VENUES.forEach(v => {
+          const activeOccurrences = countActiveDaysForVenue(v, d.dayIndex);
+          TIME_SLOTS.forEach(ts => {
+            const booking = state.bookings[makeSlotKey(d.key, v, ts.time)];
+            if (booking && booking.team) {
+              if (booking.team === 'Not Available') {
+                if (v === 'Switlik Park') switlikUnavailable++;
+                if (v === 'HTRBA') htrbaUnavailable++;
+              } else {
+                if (v === 'Switlik Park') switlikBooked++;
+                if (v === 'HTRBA') htrbaBooked++;
+                if (weeklyHoursByTeam[booking.team] !== undefined) {
+                  weeklyHoursByTeam[booking.team] += 0.5;
+                  seasonHoursByTeam[booking.team] += 0.5 * activeOccurrences;
+                }
+              }
+            }
+          });
+        });
+      });
+
+      const totalBooked = switlikBooked + htrbaBooked;
+      const totalUnavailable = switlikUnavailable + htrbaUnavailable;
+      const slotsPerVenue = DAYS_OF_WEEK.length * TIME_SLOTS.length;
+      const totalCapacity = slotsPerVenue * VENUES.length;
+      const totalOpen = totalCapacity - totalBooked - totalUnavailable;
+
+      document.getElementById('stat-total-slots').textContent = `${totalCapacity} slots`;
+      document.getElementById('stat-switlik-booked').textContent = `${switlikBooked} booked`;
+      document.getElementById('stat-switlik-open').textContent =
+        `${slotsPerVenue - switlikBooked - switlikUnavailable} open${switlikUnavailable ? ` • ${switlikUnavailable} blocked` : ''}`;
+      document.getElementById('stat-htrba-booked').textContent = `${htrbaBooked} booked`;
+      document.getElementById('stat-htrba-open').textContent =
+        `${slotsPerVenue - htrbaBooked - htrbaUnavailable} open${htrbaUnavailable ? ` • ${htrbaUnavailable} blocked` : ''}`;
+      document.getElementById('stat-total-open').textContent = `${totalOpen} open`;
+      document.getElementById('stat-open-hours').textContent = `${(totalOpen * 0.5).toFixed(1)} hrs weekly open`;
+
+      const totalWeeklyHours = (totalBooked * 0.5).toFixed(1);
+      const totalSeasonHours = Object.values(seasonHoursByTeam).reduce((a, b) => a + b, 0).toFixed(1);
+      document.getElementById('total-booked-hours-badge').textContent =
+        `${totalWeeklyHours} hrs/wk • ${totalSeasonHours} season hrs`;
+
+      const teamGrid = document.getElementById('team-hours-grid');
+      teamGrid.innerHTML = BOOKABLE_TEAMS_ONLY.map(team => {
+        const wkHrs = weeklyHoursByTeam[team];
+        const ssnHrs = seasonHoursByTeam[team];
+        const badgeCls = TEAM_BADGE_STYLES[team] || 'bg-slate-700 text-white border-slate-800';
+        const isSelected = state.teamFilter === team;
+        const cardRing = isSelected ? 'ring-2 ring-patriot-navy bg-slate-50' : 'bg-white hover:bg-slate-50';
+
+        return `
+          <button
+            type="button"
+            data-breakdown-team="${escapeHtml(team)}"
+            class="text-left rounded-xl border border-slate-200 p-2.5 transition cursor-pointer ${cardRing}"
+            title="Filter calendar by ${escapeHtml(team)}"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded text-[11px] font-extrabold border truncate ${badgeCls}">
+                ${escapeHtml(team)}
+              </span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900 mt-1.5">
+              ${wkHrs.toFixed(1)} <span class="text-xs font-medium text-slate-500">hrs/wk</span>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-500">
+              ${ssnHrs.toFixed(1)} season hrs
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      teamGrid.querySelectorAll('[data-breakdown-team]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const clickedTeam = btn.getAttribute('data-breakdown-team');
+          state.teamFilter = state.teamFilter === clickedTeam ? 'ALL' : clickedTeam;
+          renderAll();
+        });
+      });
+    }
+
+    function renderCalendarMatrix() {
+      const container = document.getElementById('calendar-matrix-container');
+      const activeVenues = state.venueFilter === 'ALL' ? VENUES : [state.venueFilter];
+      const isWeekScope = state.viewScope === 'WEEK';
+      const baseMonday = isWeekScope ? parseLocalDate(state.selectedWeekStart) : null;
+
+      const dayHeadersHtml = DAYS_OF_WEEK.map((dayObj, idx) => {
+        let dateSubLabel = '';
+        if (isWeekScope && baseMonday) {
+          const colDate = new Date(baseMonday);
+          colDate.setDate(colDate.getDate() + idx);
+          dateSubLabel = `<div class="text-[11px] font-bold text-patriot-crimson mt-0.5">${formatCompactDate(colDate)}</div>`;
+        }
+
+        const subHeaders = activeVenues.map(v => {
+          const isSwitlik = v === 'Switlik Park';
+          const vd = state.venueDates[v];
+          const dateRangeHint = `${formatCompactDate(parseLocalDate(vd.startDate))}–${formatCompactDate(parseLocalDate(vd.endDate))}`;
+
+          return `
+            <div class="flex-1 py-1.5 px-1 text-center border-t border-slate-200/80 ${isSwitlik ? 'bg-rose-50/70 text-patriot-crimson' : 'bg-sky-50/70 text-patriot-navyLight'}">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider">
+                ${isSwitlik ? 'Switlik' : 'HTRBA'}
+              </div>
+              <div class="text-[9px] font-semibold opacity-75">
+                ${dateRangeHint}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="min-w-[215px] flex-1 border-l border-slate-200 flex flex-col">
+            <div class="bg-patriot-navy text-white py-2.5 px-2 text-center">
+              <div class="text-xs font-extrabold uppercase tracking-wider">${dayObj.key}</div>
+              ${dateSubLabel}
+            </div>
+            <div class="flex divide-x divide-slate-200/80">
+              ${subHeaders}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rowsHtml = TIME_SLOTS.map(ts => {
+        const dayCellsHtml = DAYS_OF_WEEK.map((dayObj, idx) => {
+          let colDate = null;
+          if (isWeekScope && baseMonday) {
+            colDate = new Date(baseMonday);
+            colDate.setDate(colDate.getDate() + idx);
+          }
+
+          const venueCells = activeVenues.map(venue => {
+            if (isWeekScope && colDate && !isDateInVenueWindow(colDate, venue)) {
+              const vd = state.venueDates[venue];
+              const colIso = toIsoDate(colDate);
+              const reason = colIso < vd.startDate
+                ? `Starts ${formatCompactDate(parseLocalDate(vd.startDate))}`
+                : `Ended ${formatCompactDate(parseLocalDate(vd.endDate))}`;
+
+              return `
+                <div class="flex-1 p-1.5 min-h-[60px] flex flex-col items-center justify-center bg-slate-100/90 text-slate-400 select-none text-center">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Closed</span>
+                  <span class="text-[9px] font-medium text-slate-400 leading-tight mt-0.5">${reason}</span>
+                </div>
+              `;
+            }
+
+            const key = makeSlotKey(dayObj.key, venue, ts.time);
+            const booking = state.bookings[key];
+            const isOccupied = Boolean(booking && booking.team);
+            const isNotAvailable = Boolean(booking && booking.team === 'Not Available');
+            const isBooked = isOccupied && !isNotAvailable;
+
+            let matchesFilter = true;
+            if (state.statusFilter === 'OPEN' && isOccupied) matchesFilter = false;
+            if (state.statusFilter === 'BOOKED' && !isBooked) matchesFilter = false;
+            if (state.teamFilter !== 'ALL') {
+              if (!isOccupied || booking.team !== state.teamFilter) matchesFilter = false;
+            }
+
+            if (!matchesFilter) {
+              return `
+                <div class="flex-1 p-1.5 min-h-[60px] flex items-center justify-center bg-slate-50/40">
+                  <span class="text-[10px] text-slate-300 select-none">—</span>
+                </div>
+              `;
+            }
+
+            if (isOccupied) {
+              const badgeCls = TEAM_BADGE_STYLES[booking.team] || 'bg-slate-800 text-white border-slate-900';
+              return `
+                <div class="flex-1 p-1.5 min-h-[60px] flex">
+                  <button
+                    type="button"
+                    data-day="${dayObj.key}"
+                    data-venue="${venue}"
+                    data-time="${ts.time}"
+                    class="slot-cell-btn w-full rounded-lg p-1.5 border shadow-xs hover:brightness-95 transition flex flex-col items-center justify-center text-center cursor-pointer ${badgeCls}"
+                    title="${escapeHtml(booking.team)} • ${venue} (${dayObj.key} ${ts.time})${booking.notes ? ' — ' + escapeHtml(booking.notes) : ''}"
+                  >
+                    <span class="text-[11px] font-extrabold leading-tight tracking-tight">
+                      ${escapeHtml(booking.team)}
+                    </span>
+                    ${booking.notes ? `<span class="text-[9px] opacity-90 truncate max-w-full mt-0.5">${escapeHtml(booking.notes)}</span>` : ''}
+                  </button>
+                </div>
+              `;
+            }
+
+            // Open Slot (differs slightly between View-Only Mode & Admin Edit Mode)
+            const openLabel = state.isAdmin ? '+ Open' : 'Open';
+            return `
+              <div class="flex-1 p-1.5 min-h-[60px] flex">
+                <button
+                  type="button"
+                  data-day="${dayObj.key}"
+                  data-venue="${venue}"
+                  data-time="${ts.time}"
+                  class="slot-cell-btn w-full rounded-lg border border-dashed border-emerald-400 bg-emerald-50/60 hover:bg-emerald-100 text-emerald-800 transition flex flex-col items-center justify-center text-center cursor-pointer group"
+                  title="${state.isAdmin ? 'Click to book' : 'Available slot — click for info'}: ${venue} • ${dayObj.key} ${ts.time}"
+                >
+                  <span class="text-[11px] font-bold group-hover:scale-105 transition-transform">${openLabel}</span>
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="min-w-[215px] flex-1 border-l border-slate-200 flex divide-x divide-slate-200/70">
+              ${venueCells}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex border-t border-slate-200 hover:bg-slate-50/40 transition-colors">
+            <div class="w-24 sm:w-28 shrink-0 bg-slate-50 px-2.5 py-2 flex flex-col items-center justify-center text-center sticky left-0 z-10 border-r border-slate-200">
+              <span class="text-xs sm:text-sm font-extrabold text-patriot-navy">${ts.time}</span>
+              <span class="text-[10px] font-medium text-slate-400">to ${ts.endTime}</span>
+            </div>
+            <div class="flex flex-1">
+              ${dayCellsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="schedule-scroll overflow-x-auto">
+          <div class="min-w-[1600px]">
+            <div class="flex bg-slate-50">
+              <div class="w-24 sm:w-28 shrink-0 bg-patriot-navy text-white px-2.5 py-3 flex flex-col items-center justify-center text-center sticky left-0 z-20 border-r border-white/10">
+                <span class="text-xs font-extrabold uppercase tracking-wider">Time Slot</span>
+                <span class="text-[10px] text-slate-300 mt-0.5">30-Min Block</span>
+              </div>
+              <div class="flex flex-1">
+                ${dayHeadersHtml}
+              </div>
+            </div>
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('.slot-cell-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const day = btn.getAttribute('data-day');
+          const venue = btn.getAttribute('data-venue');
+          const time = btn.getAttribute('data-time');
+          openSlotModal(day, venue, time);
+        });
+      });
+    }
+
+    /**
+     * Open Slot Modal:
+     * - In View-Only Mode -> Shows clean read-only Slot Details
+     * - In Admin Edit Mode -> Shows interactive Booking / Edit form
+     */
+    function openSlotModal(day, venue, time) {
+      const key = makeSlotKey(day, venue, time);
+      const existing = state.bookings[key];
+      const slotIdx = TIME_SLOTS.findIndex(t => t.time === time);
+      const slotMeta = TIME_SLOTS[slotIdx];
+      const vd = state.venueDates[venue];
+
+      document.getElementById('modal-venue-badge').textContent = venue;
+      document.getElementById('modal-header').className = venue === 'Switlik Park'
+        ? 'bg-patriot-crimson px-5 py-4 text-white flex items-center justify-between'
+        : 'bg-patriot-navy px-5 py-4 text-white flex items-center justify-between';
+
+      const roBody = document.getElementById('modal-readonly-body');
+      const editForm = document.getElementById('booking-form');
+
+      if (!state.isAdmin) {
+        // VIEW-ONLY MODAL
+        roBody.classList.remove('hidden');
+        editForm.classList.add('hidden');
+
+        document.getElementById('modal-title').textContent = existing
+          ? 'Scheduled Cage Session'
+          : 'Available Cage Time Slot';
+
+        const teamEl = document.getElementById('ro-modal-team');
+        if (existing) {
+          const badgeCls = TEAM_BADGE_STYLES[existing.team] || 'bg-slate-800 text-white border-slate-900';
+          teamEl.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border ${badgeCls}`;
+          teamEl.textContent = existing.team;
+        } else {
+          teamEl.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-emerald-100 text-emerald-800 border-emerald-300';
+          teamEl.textContent = 'Open / Available';
+        }
+
+        document.getElementById('ro-modal-venue').textContent = venue;
+        document.getElementById('ro-modal-time').textContent = `${day} • ${time} – ${slotMeta.endTime}`;
+        document.getElementById('ro-modal-window').textContent =
+          `${formatShortDate(vd.startDate)} – ${formatShortDate(vd.endDate)}`;
+
+        const notesBox = document.getElementById('ro-modal-notes-box');
+        if (existing && existing.notes) {
+          notesBox.classList.remove('hidden');
+          document.getElementById('ro-modal-notes').textContent = existing.notes;
+        } else {
+          notesBox.classList.add('hidden');
+        }
+
+        const openNotice = document.getElementById('ro-modal-open-notice');
+        if (!existing) {
+          openNotice.classList.remove('hidden');
+        } else {
+          openNotice.classList.add('hidden');
+        }
+      } else {
+        // ADMIN EDIT MODAL
+        roBody.classList.add('hidden');
+        editForm.classList.remove('hidden');
+
+        document.getElementById('modal-day').value = day;
+        document.getElementById('modal-venue').value = venue;
+        document.getElementById('modal-time').value = time;
+
+        document.getElementById('modal-title').textContent = existing
+          ? `Edit ${existing.team} Booking`
+          : 'Book Batting Cage Slot';
+
+        document.getElementById('modal-slot-summary').textContent = `${day} • ${time}`;
+        document.getElementById('modal-venue-window-note').textContent =
+          `Rental Window: ${formatShortDate(vd.startDate)} – ${formatShortDate(vd.endDate)}`;
+
+        const statusBadge = document.getElementById('modal-current-status');
+        const releaseBtn = document.getElementById('btn-release-slot');
+
+        if (existing) {
+          statusBadge.className = 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold';
+          statusBadge.textContent = `Booked: ${existing.team}`;
+          document.getElementById('modal-team-select').value = existing.team;
+          document.getElementById('modal-notes-input').value = existing.notes || '';
+          releaseBtn.classList.remove('hidden');
+        } else {
+          statusBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold';
+          statusBadge.textContent = 'Available';
+          document.getElementById('modal-team-select').value = state.teamFilter !== 'ALL' ? state.teamFilter : TEAMS[0];
+          document.getElementById('modal-notes-input').value = '';
+          releaseBtn.classList.add('hidden');
+        }
+
+        let maxConsecutive = 1;
+        for (let offset = 1; offset <= 2; offset++) {
+          const nextSlot = TIME_SLOTS[slotIdx + offset];
+          if (!nextSlot) break;
+          const nextBooking = state.bookings[makeSlotKey(day, venue, nextSlot.time)];
+          if (!nextBooking || (existing && nextBooking.team === existing.team)) {
+            maxConsecutive++;
+          } else {
+            break;
+          }
+        }
+
+        state.selectedDuration = 1;
+        renderDurationButtons(maxConsecutive);
+      }
+
+      const modal = document.getElementById('slot-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderDurationButtons(maxConsecutive) {
+      const container = document.getElementById('duration-options');
+      const options = [
+        { slots: 1, label: '30 Mins (1 Slot)' },
+        { slots: 2, label: '60 Mins (2 Slots)' },
+        { slots: 3, label: '90 Mins (3 Slots)' }
+      ];
+
+      container.innerHTML = options.map(opt => {
+        const disabled = opt.slots > maxConsecutive;
+        const selected = state.selectedDuration === opt.slots;
+        let cls = 'py-2 px-2 rounded-xl border text-xs font-bold text-center transition ';
+        if (disabled) {
+          cls += 'border-slate-200 bg-slate-50 text-slate-300 cursor-not-allowed';
+        } else if (selected) {
+          cls += 'border-patriot-navy bg-patriot-navy text-white shadow-xs cursor-pointer';
+        } else {
+          cls += 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer';
+        }
+        return `
+          <button
+            type="button"
+            data-dur-slots="${opt.slots}"
+            ${disabled ? 'disabled' : ''}
+            class="${cls}"
+          >
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-dur-slots]:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDuration = Number(btn.getAttribute('data-dur-slots'));
+          renderDurationButtons(maxConsecutive);
+        });
+      });
+    }
+
+    function closeSlotModal() {
+      const modal = document.getElementById('slot-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * PIN Modal Management
+     */
+    function openPinModal(mode = 'UNLOCK') {
+      state.pinModalMode = mode;
+      const titleEl = document.getElementById('pin-modal-title');
+      const descEl = document.getElementById('pin-modal-desc');
+      const labelEl = document.getElementById('pin-input-label');
+      const hintEl = document.getElementById('pin-hint-text');
+      const submitBtn = document.getElementById('btn-submit-pin');
+      const errorEl = document.getElementById('pin-error-text');
+      const inputEl = document.getElementById('pin-input');
+
+      errorEl.classList.add('hidden');
+      inputEl.value = '';
+
+      if (mode === 'CHANGE') {
+        titleEl.textContent = 'Change Administrator PIN';
+        descEl.textContent = 'Enter a new numeric PIN (4–12 digits) to protect schedule editing on this browser.';
+        labelEl.textContent = 'New Administrator PIN';
+        hintEl.innerHTML = `Current PIN: <span class="font-bold text-slate-700">${escapeHtml(getAdminPin())}</span>`;
+        submitBtn.textContent = 'Save New PIN';
+      } else {
+        titleEl.textContent = 'Admin Schedule Unlock';
+        descEl.textContent = 'Enter the schedule administrator PIN to unlock slot bookings, venue start/end dates, and shareable link generation.';
+        labelEl.textContent = 'Administrator PIN';
+        hintEl.innerHTML = `Default Admin PIN: <span class="font-bold text-slate-700">4910</span>`;
+        submitBtn.textContent = 'Unlock Editing';
+      }
+
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openImportModal() {
+      const errEl = document.getElementById('import-error-text');
+      const inputEl = document.getElementById('import-payload-input');
+      errEl.classList.add('hidden');
+      inputEl.value = '';
+      const modal = document.getElementById('import-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closeImportModal() {
+      const modal = document.getElementById('import-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function parseAndImportSchedule(rawText) {
+      const trimmed = (rawText || '').trim();
+      if (!trimmed) return false;
+      let parsed = null;
+
+      try {
+        if (trimmed.includes('#schedule=')) {
+          const hashPart = trimmed.split('#schedule=')[1].split('&')[0];
+          const encoded = decodeURIComponent(hashPart);
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          parsed = JSON.parse(jsonStr);
+        } else {
+          parsed = JSON.parse(trimmed);
+        }
+      } catch (e) {
+        return false;
+      }
+
+      if (!parsed || typeof parsed !== 'object' || !parsed.bookings) {
+        return false;
+      }
+
+      state.bookings = migrateBookings(parsed.bookings);
+      if (parsed.venueDates) {
+        state.venueDates = {
+          'Switlik Park': { ...DEFAULT_VENUE_DATES['Switlik Park'], ...(parsed.venueDates['Switlik Park'] || {}) },
+          'HTRBA': { ...DEFAULT_VENUE_DATES['HTRBA'], ...(parsed.venueDates['HTRBA'] || {}) }
+        };
+      }
+      saveState();
+      renderAll();
+      return true;
+    }
+
+    function getFirstOccurrenceDateStr(venueStartIso, targetDayIndex) {
+      const start = parseLocalDate(venueStartIso) || new Date(2027, 0, 4, 12);
+      const cursor = new Date(start);
+      while (cursor.getDay() !== targetDayIndex) {
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      const y = cursor.getFullYear();
+      const m = String(cursor.getMonth() + 1).padStart(2, '0');
+      const d = String(cursor.getDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+
+    function getUntilUtcStamp(venueEndIso) {
+      const end = parseLocalDate(venueEndIso) || new Date(2027, 2, 28, 12);
+      const nextDay = new Date(end);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const y = nextDay.getFullYear();
+      const m = String(nextDay.getMonth() + 1).padStart(2, '0');
+      const d = String(nextDay.getDate()).padStart(2, '0');
+      return `${y}${m}${d}T035959Z`;
+    }
+
+    function downloadIcsFile() {
+      const pad2 = n => (n < 10 ? `0${n}` : `${n}`);
+      const toIcsTime = mins => `${pad2(Math.floor(mins / 60))}${pad2(mins % 60)}00`;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//VFW Post 491 Patriots//Batting Cage Schedule//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:VFW Post 491 Batting Cage Schedule',
+        'X-WR-TIMEZONE:America/New_York'
+      ];
+
+      let uidCounter = 1;
+
+      DAYS_OF_WEEK.forEach(dayObj => {
+        VENUES.forEach(venue => {
+          const vd = state.venueDates[venue];
+          const firstDateStr = getFirstOccurrenceDateStr(vd.startDate, dayObj.dayIndex);
+          const untilStamp = getUntilUtcStamp(vd.endDate);
+
+          let idx = 0;
+          while (idx < TIME_SLOTS.length) {
+            const ts = TIME_SLOTS[idx];
+            const b = state.bookings[makeSlotKey(dayObj.key, venue, ts.time)];
+            if (!b || !b.team || b.team === 'Not Available') {
+              idx++;
+              continue;
+            }
+            let endIdx = idx;
+            while (endIdx + 1 < TIME_SLOTS.length) {
+              const nextB = state.bookings[makeSlotKey(dayObj.key, venue, TIME_SLOTS[endIdx + 1].time)];
+              if (nextB && nextB.team === b.team && (nextB.notes || '') === (b.notes || '')) {
+                endIdx++;
+              } else {
+                break;
+              }
+            }
+
+            const startMin = TIME_SLOTS[idx].startMin;
+            const endMin = TIME_SLOTS[endIdx].startMin + 30;
+            const desc = b.notes
+              ? `VFW Post 491 Patriots (${venue}: ${formatShortDate(vd.startDate)} - ${formatShortDate(vd.endDate)}) - ${b.notes}`
+              : `VFW Post 491 Patriots Batting Cage (${venue}: ${formatShortDate(vd.startDate)} - ${formatShortDate(vd.endDate)})`;
+
+            lines.push(
+              'BEGIN:VEVENT',
+              `UID:vfw491-cage-${uidCounter++}@vfw491baseball.org`,
+              `DTSTAMP:${nowStamp}`,
+              `DTSTART;TZID=America/New_York:${firstDateStr}T${toIcsTime(startMin)}`,
+              `DTEND;TZID=America/New_York:${firstDateStr}T${toIcsTime(endMin)}`,
+              `RRULE:FREQ=WEEKLY;UNTIL=${untilStamp};BYDAY=${dayObj.icsCode}`,
+              `SUMMARY:${b.team} - ${venue}`,
+              `LOCATION:${venue}`,
+              `DESCRIPTION:${desc}`,
+              'END:VEVENT'
+            );
+
+            idx = endIdx + 1;
+          }
+        });
+      });
+
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'VFW_Post_491_Batting_Cage_Schedule.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded .ICS calendar file!');
+    }
+
+    function copyTextSummary() {
+      const swp = state.venueDates['Switlik Park'];
+      const htr = state.venueDates['HTRBA'];
+
+      const lines = [
+        'VFW POST 491 PATRIOTS — BATTING CAGE SCHEDULE',
+        `Switlik Park Dates: ${formatShortDate(swp.startDate)} – ${formatShortDate(swp.endDate)}`,
+        `HTRBA Dates: ${formatShortDate(htr.startDate)} – ${formatShortDate(htr.endDate)}`,
+        '================================================'
+      ];
+
+      DAYS_OF_WEEK.forEach(d => {
+        const dayLines = [];
+        VENUES.forEach(v => {
+          TIME_SLOTS.forEach(ts => {
+            const b = state.bookings[makeSlotKey(d.key, v, ts.time)];
+            if (b && b.team) {
+              dayLines.push(`  • [${v}] ${ts.time}–${ts.endTime}: ${b.team}${b.notes ? ' (' + b.notes + ')' : ''}`);
+            }
+          });
+        });
+        if (dayLines.length > 0) {
+          lines.push(`\n${d.key.toUpperCase()}:`);
+          lines.push(...dayLines);
+        }
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Schedule summary copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy summary.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyShareLinkToClipboard() {
+      const shareUrl = generateShareUrl();
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Read-Only Share Link copied! Anyone opening it sees this exact schedule locked.');
+      } catch (e) {
+        showToast('Could not copy share link.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncScopeControls() {
+      const btnTemplate = document.getElementById('scope-btn-template');
+      const btnWeek = document.getElementById('scope-btn-week');
+      const stepper = document.getElementById('week-stepper-controls');
+
+      if (state.viewScope === 'TEMPLATE') {
+        btnTemplate.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-patriot-navy shadow-sm transition cursor-pointer';
+        btnWeek.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-patriot-navy transition cursor-pointer';
+        stepper.classList.add('hidden');
+      } else {
+        btnWeek.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-patriot-navy shadow-sm transition cursor-pointer';
+        btnTemplate.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-patriot-navy transition cursor-pointer';
+        stepper.classList.remove('hidden');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderAll() {
+      syncAdminModeUI();
+      syncVenueDateControls();
+      syncScopeControls();
+      renderTeamControls();
+      updateSummaryAndBreakdown();
+      renderCalendarMatrix();
+
+      document.querySelectorAll('.venue-tab').forEach(btn => {
+        const active = btn.getAttribute('data-venue') === state.venueFilter;
+        btn.className = active
+          ? 'venue-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-patriot-navy text-white shadow-sm inline-flex items-center gap-1.5'
+          : 'venue-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-patriot-navy transition cursor-pointer inline-flex items-center gap-1.5';
+      });
+
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const active = btn.getAttribute('data-status') === state.statusFilter;
+        btn.className = active
+          ? 'status-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-patriot-navy shadow-sm transition cursor-pointer'
+          : 'status-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-patriot-navy transition cursor-pointer';
+      });
+    }
+
+    function handleVenueDateChange(venue, field, value) {
+      if (!state.isAdmin || !value) return;
+      state.venueDates[venue][field] = value;
+      if (state.venueDates[venue].startDate > state.venueDates[venue].endDate) {
+        if (field === 'startDate') {
+          state.venueDates[venue].endDate = value;
+        } else {
+          state.venueDates[venue].startDate = value;
+        }
+      }
+      saveState();
+      renderAll();
+      showToast(`Updated ${venue} rental dates`);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Admin Unlock / Lock Toggle
+      document.getElementById('btn-admin-toggle').addEventListener('click', () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          renderAll();
+          showToast('Switched back to View-Only Schedule Mode');
+        } else {
+          openPinModal('UNLOCK');
+        }
+      });
+
+      // PIN Modal Listeners
+      document.getElementById('btn-close-pin-modal').addEventListener('click', closePinModal);
+      document.getElementById('btn-cancel-pin').addEventListener('click', closePinModal);
+      document.getElementById('pin-modal').addEventListener('click', e => {
+        if (e.target.id === 'pin-modal') closePinModal();
+      });
+
+      document.getElementById('pin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const entered = document.getElementById('pin-input').value.trim();
+        if (state.pinModalMode === 'CHANGE') {
+          if (entered.length < 4) {
+            const errEl = document.getElementById('pin-error-text');
+            errEl.textContent = 'Please enter at least 4 characters/digits.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          setAdminPin(entered);
+          closePinModal();
+          showToast('Administrator PIN updated!');
+        } else {
+          if (entered === getAdminPin()) {
+            state.isAdmin = true;
+            closePinModal();
+            renderAll();
+            showToast('Admin Edit Mode unlocked!');
+          } else {
+            const errEl = document.getElementById('pin-error-text');
+            errEl.textContent = 'Incorrect PIN. Default is 4910.';
+            errEl.classList.remove('hidden');
+          }
+        }
+      });
+
+      // Admin Toolbar Actions
+      document.getElementById('btn-copy-share-link').addEventListener('click', copyShareLinkToClipboard);
+      document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('btn-import-schedule').addEventListener('click', openImportModal);
+      document.getElementById('btn-change-pin').addEventListener('click', () => openPinModal('CHANGE'));
+
+      // Import Schedule Modal Listeners
+      document.getElementById('btn-close-import-modal').addEventListener('click', closeImportModal);
+      document.getElementById('btn-cancel-import').addEventListener('click', closeImportModal);
+      document.getElementById('import-modal').addEventListener('click', e => {
+        if (e.target.id === 'import-modal') closeImportModal();
+      });
+      document.getElementById('import-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const raw = document.getElementById('import-payload-input').value;
+        const ok = parseAndImportSchedule(raw);
+        if (ok) {
+          closeImportModal();
+          showToast('Existing schedule & venue dates imported! Remember to Export HTML to update GitHub.');
+        } else {
+          document.getElementById('import-error-text').classList.remove('hidden');
+        }
+      });
+
+      // Venue Start & End Date Pickers
+      document.getElementById('switlik-start-date').addEventListener('change', e =>
+        handleVenueDateChange('Switlik Park', 'startDate', e.target.value)
+      );
+      document.getElementById('switlik-end-date').addEventListener('change', e =>
+        handleVenueDateChange('Switlik Park', 'endDate', e.target.value)
+      );
+      document.getElementById('htrba-start-date').addEventListener('change', e =>
+        handleVenueDateChange('HTRBA', 'startDate', e.target.value)
+      );
+      document.getElementById('htrba-end-date').addEventListener('change', e =>
+        handleVenueDateChange('HTRBA', 'endDate', e.target.value)
+      );
+
+      document.getElementById('btn-sync-dates').addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        state.venueDates['HTRBA'] = { ...state.venueDates['Switlik Park'] };
+        saveState();
+        renderAll();
+        showToast('Matched HTRBA dates to Switlik Park');
+      });
+
+      // Venue Filter Tabs
+      document.querySelectorAll('.venue-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.venueFilter = btn.getAttribute('data-venue');
+          renderAll();
+        });
+      });
+
+      // Team Dropdown
+      document.getElementById('team-filter-select').addEventListener('change', e => {
+        state.teamFilter = e.target.value;
+        renderAll();
+      });
+
+      // Status Filter Buttons
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.getAttribute('data-status');
+          renderAll();
+        });
+      });
+
+      // Master Weekly Template vs Calendar Week View
+      document.getElementById('scope-btn-template').addEventListener('click', () => {
+        state.viewScope = 'TEMPLATE';
+        renderAll();
+      });
+      document.getElementById('scope-btn-week').addEventListener('click', () => {
+        state.viewScope = 'WEEK';
+        renderAll();
+      });
+
+      document.getElementById('week-select').addEventListener('change', e => {
+        state.selectedWeekStart = e.target.value;
+        renderCalendarMatrix();
+      });
+      document.getElementById('btn-prev-week').addEventListener('click', () => {
+        const weeks = getAvailableWeeks();
+        const idx = weeks.findIndex(w => w.mondayIso === state.selectedWeekStart);
+        if (idx > 0) {
+          state.selectedWeekStart = weeks[idx - 1].mondayIso;
+          document.getElementById('week-select').value = state.selectedWeekStart;
+          renderCalendarMatrix();
+        }
+      });
+      document.getElementById('btn-next-week').addEventListener('click', () => {
+        const weeks = getAvailableWeeks();
+        const idx = weeks.findIndex(w => w.mondayIso === state.selectedWeekStart);
+        if (idx >= 0 && idx < weeks.length - 1) {
+          state.selectedWeekStart = weeks[idx + 1].mondayIso;
+          document.getElementById('week-select').value = state.selectedWeekStart;
+          renderCalendarMatrix();
+        }
+      });
+
+      // Header & Admin Utility Buttons
+      document.getElementById('btn-load-preset').addEventListener('click', loadWinter2027Preset);
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        state.bookings = {};
+        saveState();
+        renderAll();
+        showToast('Cleared all bookings — all slots are open');
+      });
+      document.getElementById('btn-download-ics').addEventListener('click', downloadIcsFile);
+      document.getElementById('btn-copy-summary').addEventListener('click', copyTextSummary);
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Slot Modal Controls
+      document.getElementById('btn-close-modal').addEventListener('click', closeSlotModal);
+      document.getElementById('btn-ro-done').addEventListener('click', closeSlotModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeSlotModal);
+      document.getElementById('slot-modal').addEventListener('click', e => {
+        if (e.target.id === 'slot-modal') closeSlotModal();
+      });
+
+      document.getElementById('btn-release-slot').addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        const day = document.getElementById('modal-day').value;
+        const venue = document.getElementById('modal-venue').value;
+        const time = document.getElementById('modal-time').value;
+        delete state.bookings[makeSlotKey(day, venue, time)];
+        saveState();
+        closeSlotModal();
+        renderAll();
+        showToast(`Released ${day} ${time} at ${venue}`);
+      });
+
+      document.getElementById('booking-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!state.isAdmin) return;
+        const day = document.getElementById('modal-day').value;
+        const venue = document.getElementById('modal-venue').value;
+        const time = document.getElementById('modal-time').value;
+        const team = document.getElementById('modal-team-select').value;
+        const notes = document.getElementById('modal-notes-input').value.trim();
+
+        const startIdx = TIME_SLOTS.findIndex(t => t.time === time);
+        for (let i = 0; i < state.selectedDuration; i++) {
+          const targetSlot = TIME_SLOTS[startIdx + i];
+          if (targetSlot) {
+            state.bookings[makeSlotKey(day, venue, targetSlot.time)] = { team, notes };
+          }
+        }
+
+        saveState();
+        closeSlotModal();
+        renderAll();
+        showToast(`Booked ${team} at ${venue} (${day} ${time})`);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeSlotModal();
+          closePinModal();
+          closeImportModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
